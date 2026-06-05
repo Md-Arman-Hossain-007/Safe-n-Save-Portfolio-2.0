@@ -1,0 +1,198 @@
+/* ============================================================
+   SAFE 'N' SAVE — Warm Heritage Editorial Design System
+   ============================================================ */
+
+:root {
+  /* Paper / ink — brand cream + warm black (matched to logo) */
+  --paper:      rgb(255, 252, 223);          /* exact logo cream — logo blends seamlessly */
+  --paper-2:    oklch(0.955 0.040 100);       /* deeper cream panel */
+  --paper-3:    oklch(0.918 0.046 98);        /* placeholder stripe */
+  --ink:        oklch(0.205 0.012 66);        /* warm near-black */
+  --ink-soft:   oklch(0.415 0.018 60);
+  --ink-faint:  oklch(0.585 0.020 64);
+  --line:       oklch(0.875 0.030 98);        /* cream-toned hairline */
+  --line-soft:  oklch(0.915 0.028 99);
+
+  /* Brand — red / golden yellow */
+  --red:        oklch(0.575 0.222 27);        /* logo red #ED1B24 */
+  --red-deep:   oklch(0.470 0.200 27);        /* deep red */
+  --red-tint:   oklch(0.930 0.060 32);        /* pale red wash for hovers */
+  --gold:       oklch(0.800 0.150 80);        /* golden yellow */
+  --gold-deep:  oklch(0.620 0.130 74);        /* readable gold on cream */
+
+  /* Type */
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans:  "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+
+  /* Layout */
+  --maxw: 1240px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --radius: 4px;
+
+  /* Fluid type scale */
+  --fs-eyebrow: clamp(0.7rem, 0.66rem + 0.2vw, 0.8rem);
+  --fs-body:    clamp(1rem, 0.97rem + 0.18vw, 1.12rem);
+  --fs-lead:    clamp(1.18rem, 1.05rem + 0.6vw, 1.55rem);
+  --fs-h3:      clamp(1.3rem, 1.1rem + 1vw, 1.9rem);
+  --fs-h2:      clamp(2rem, 1.3rem + 3.2vw, 4rem);
+  --fs-h1:      clamp(2.6rem, 1.4rem + 5.4vw, 6rem);
+  --fs-display: clamp(3.4rem, 1.5rem + 8vw, 8.5rem);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: 1.62;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+
+::selection { background: var(--red); color: var(--paper); }
+
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Typography primitives ---------- */
+h1, h2, h3, h4 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.serif-i { font-family: var(--serif); font-style: italic; }
+
+em { font-family: var(--serif); font-style: italic; }
+
+.eyebrow {
+  font-family: var(--sans);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+}
+.eyebrow::before {
+  content: "";
+  width: 26px; height: 1px;
+  background: var(--gold);
+  display: inline-block;
+}
+.eyebrow.no-rule::before { display: none; }
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+p { text-wrap: pretty; }
+
+/* ---------- Layout helpers ---------- */
+.wrap {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+section { position: relative; }
+
+.section-pad { padding-block: clamp(64px, 9vw, 150px); }
+
+.divider { height: 1px; background: var(--line); border: 0; margin: 0; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.95em 1.6em;
+  border-radius: 100px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.2,0.7,0.2,1);
+}
+.btn .arr { transition: transform 0.35s cubic-bezier(0.2,0.7,0.2,1); }
+.btn:hover .arr { transform: translateX(4px); }
+
+.btn-primary {
+  background: var(--red);
+  color: var(--paper);
+}
+.btn-primary:hover { background: var(--red-deep); transform: translateY(-2px); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+.btn-ghost:hover { border-color: var(--ink); background: var(--paper-2); }
+
+/* ---------- Image placeholders ---------- */
+.ph {
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      oklch(0.895 0.026 74) 0 14px,
+      oklch(0.928 0.022 78) 14px 28px
+    );
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--ink-faint);
+}
+.ph::after {
+  content: attr(data-label);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.5em 0.9em;
+  background: color-mix(in oklab, var(--paper), transparent 12%);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  color: var(--ink-soft);
+  text-align: center;
+  max-width: 80%;
+}
+
+/* ---------- Reveal animation ---------- */
+/* Progressive enhancement: content is visible by default. Only when JS adds
+   .js-anim to <html> do we arm the hide-then-reveal — so a throttled rAF,
+   disabled JS, or print can never leave content invisible. */
+@media (prefers-reduced-motion: no-preference) {
+  .js-anim .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.9s cubic-bezier(0.2,0.7,0.2,1), transform 0.9s cubic-bezier(0.2,0.7,0.2,1);
+  }
+  .js-anim .reveal.in { opacity: 1; transform: none; }
+  .js-anim .reveal.d1 { transition-delay: 0.08s; }
+  .js-anim .reveal.d2 { transition-delay: 0.16s; }
+  .js-anim .reveal.d3 { transition-delay: 0.24s; }
+  .js-anim .reveal.d4 { transition-delay: 0.32s; }
+}
