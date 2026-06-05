@@ -202,21 +202,84 @@
   color: var(--cream-faint); text-align: center; max-width: 80%;
 }
 
-/* ---------- MOBILE ---------- */
+/* ---------- MOBILE NAV DROPDOWN ---------- */
+
+/* Dark scrim behind the dropdown menu */
+.nav-scrim {
+  display: none;
+  position: fixed; inset: 0; z-index: 9998;
+  background: rgba(13, 8, 7, 0.88);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  animation: scrim-in 0.3s ease forwards;
+}
+.nav-scrim.visible { display: block; }
+@keyframes scrim-in { from { opacity: 0; } to { opacity: 1; } }
+
 @media (max-width: 900px) {
   .nav-links {
-    position: fixed; inset: 84px 14px auto 14px;
-    flex-direction: column; align-items: stretch; gap: 0;
-    background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
-    border: 1px solid var(--glass-border); border-radius: var(--radius);
-    padding: 14px; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.7);
-    transform: translateY(-14px); opacity: 0; pointer-events: none;
+    position: absolute !important;
+    top: calc(100% + 14px) !important;
+    left: 14px !important;
+    right: 14px !important;
+    bottom: auto !important;
+    width: auto !important;
+    height: auto !important;
+    z-index: 9999 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    /* Guaranteed opaque — no bleed-through at all */
+    background: #110A08 !important;
+    border: 1px solid rgba(255,252,223,0.18) !important;
+    border-radius: 16px !important;
+    padding: 14px !important;
+    overflow: visible !important;
+    -webkit-transform: translateY(-14px);
+    transform: translateY(-14px);
+    opacity: 0 !important;
+    pointer-events: none !important;
+    -webkit-transition: opacity 0.3s ease, -webkit-transform 0.3s ease;
     transition: opacity 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 40px 80px -20px rgba(0,0,0,0.9);
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
-  .nav-links.open { transform: none; opacity: 1; pointer-events: auto; }
-  .nav-links a { padding: 14px 12px; border-bottom: 1px solid var(--line); font-size: 1rem; }
-  .nav-links a::after { display: none; }
-  .nav-toggle { display: flex; }
+  .nav-links.open {
+    -webkit-transform: translateY(0) !important;
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  .nav-links a {
+    padding: 14px 12px !important;
+    border-bottom: 1px solid rgba(255,252,223,0.08) !important;
+    font-size: 1.05rem !important;
+    font-weight: 700 !important;
+    color: #FFFCDF !important;
+    letter-spacing: 0.01em !important;
+    display: block !important;
+    background: transparent !important;
+    -webkit-text-fill-color: #FFFCDF !important;
+  }
+  .nav-links a.active {
+    color: #F2B41E !important;
+    -webkit-text-fill-color: #F2B41E !important;
+    border-left: 3px solid #F2B41E;
+  }
+  .nav-links a:hover { background: rgba(255,252,223,0.06) !important; }
+  .nav-links a::after { display: none !important; }
+  /* Lang button inside dropdown */
+  .lang-btn {
+    margin: 12px 0 0 0 !important;
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 14px !important;
+    font-size: 0.92rem !important;
+    border-radius: 12px !important;
+    border-color: rgba(255,252,223,0.18) !important;
+  }
+  .nav-toggle { display: flex !important; z-index: 10000 !important; position: relative !important; }
   .hero-grid { grid-template-columns: 1fr; }
   .hero-visual { order: -1; max-width: 320px; margin-inline: auto; }
   .founder-featured { grid-template-columns: 1fr; }

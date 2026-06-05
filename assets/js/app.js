@@ -104,14 +104,31 @@
   /* ---- MOBILE MENU ---- */
   var toggle = document.getElementById('navToggle');
   var links = document.getElementById('navLinks');
+
+  /* Inject scrim element */
+  var scrim = document.createElement('div');
+  scrim.className = 'nav-scrim';
+  document.body.appendChild(scrim);
+
+  function closeMenu() {
+    links.classList.remove('open');
+    toggle.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    scrim.classList.remove('visible');
+    document.body.style.overflow = '';
+  }
+
   toggle.addEventListener('click', function () {
     var open = links.classList.toggle('open');
     toggle.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    scrim.classList.toggle('visible', open);
+    document.body.style.overflow = open ? 'hidden' : '';
   });
   links.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A') { links.classList.remove('open'); toggle.classList.remove('open'); }
+    if (e.target.tagName === 'A') { closeMenu(); }
   });
+  scrim.addEventListener('click', closeMenu);
 
   /* ---- SCROLL REVEAL (progressive) ---- */
   var revealEls = [].slice.call(document.querySelectorAll('.reveal'));
